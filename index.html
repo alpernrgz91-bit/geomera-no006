@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEOMERA | NO. 006 Kinetic Equilibrium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Görsel indirme motoru eklendi -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --indigo-void: #2B0A66; 
+            --glowing-pink: #E874B5; 
+            --cyan-glitch: #00FFFF;
+            --magenta-glitch: #FF00FF;
+            --ink: #111111;
+        }
+
+        body { background-color: #FAFAFA; font-family: 'Inter', sans-serif; color: var(--ink); overflow-x: hidden; margin: 0; }
+        .font-serif-brand { font-family: 'Playfair Display', serif; }
+        
+        /* İndirme alanını kapsayan ana konteyner */
+        #capture-area {
+            position: relative;
+            background-color: #FAFAFA;
+            width: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Arka plan efektleri (İndirmede çıkması için absolute yapıldı) */
+        .ambient-glow {
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at top center, rgba(232, 116, 181, 0.12) 0%, rgba(250, 250, 250, 0) 60%);
+            z-index: -1; pointer-events: none;
+        }
+
+        .grain-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.05; pointer-events: none; z-index: 50;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Glitch Effect */
+        .glitch-text {
+            position: relative;
+            color: var(--ink);
+            text-shadow: 2px 2px 0 var(--magenta-glitch), -2px -2px 0 var(--cyan-glitch);
+        }
+
+        .border-gradient {
+            border-image: linear-gradient(to right, var(--indigo-void), var(--glowing-pink)) 1;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[var(--glowing-pink)] selection:text-white">
+    
+    <!-- İndirilecek Ana Alan Başlangıcı -->
+    <div id="capture-area">
+        <div class="ambient-glow"></div>
+        <div class="grain-overlay"></div>
+
+        <!-- Header -->
+        <nav class="p-8 flex justify-between items-center bg-white/60 backdrop-blur-md border-b border-gray-100 relative z-40">
+            <div class="font-black tracking-[0.4em] text-[10px] text-[var(--indigo-void)] uppercase">GEOMERA STUDIO</div>
+            <div class="text-[9px] font-bold tracking-widest text-gray-400 uppercase">VOL 1. FINALE</div>
+        </nav>
+
+        <main class="px-8 py-20 max-w-2xl mx-auto relative z-20">
+            
+            <!-- Hero Section -->
+            <section class="mb-20 text-center">
+                <h1 class="text-7xl md:text-8xl font-black uppercase mb-8 tracking-tighter glitch-text">
+                    BALANCE
+                </h1>
+                <p class="text-[10px] font-bold tracking-[0.3em] text-[var(--glowing-pink)] uppercase">Kinetic Equilibrium Manifesto</p>
+            </section>
+
+            <!-- PART 1: The Manifesto -->
+            <section class="mb-24 bg-white p-8 md:p-12 rounded-3xl shadow-[0_20px_50px_-15px_rgba(43,10,102,0.1)] border border-gray-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <span class="text-[10px] font-black tracking-widest uppercase text-gray-400">Director's Log</span>
+                </div>
+                <h2 class="font-serif-brand italic text-3xl leading-tight text-gray-900 mb-6">
+                    "Balance is not a static state of rest; it is a vibrating state of tension."
+                </h2>
+                <div class="space-y-4 text-gray-600 leading-relaxed font-light">
+                    <p>Most people mistake balance for stillness. You might think you've found equilibrium when a painting hangs perfectly straight, or when two sides of a scale equalize. But true balance is never this passive.</p>
+                    <p>True equilibrium is the <span class="font-medium text-[var(--indigo-void)]">tense, vibrating moment</span> when two massive opposing forces resist each other with all their might to avoid collision. Just like life... to remain standing, you must constantly move and make continuous micro-adjustments.</p>
+                    <p>NO. 006 is the visual record of this living, moving, and kinetic state of balance.</p>
+                </div>
+            </section>
+
+            <!-- PART 2: Anatomy of the Artwork -->
+            <section class="mb-24">
+                <h2 class="text-[11px] font-black tracking-[0.4em] uppercase mb-10 text-[var(--indigo-void)] border-b-2 border-gradient pb-4 inline-block">Anatomy of the Artwork</h2>
+                
+                <div class="space-y-12">
+                    <div class="flex flex-col md:flex-row gap-6 items-start">
+                        <div class="w-12 h-12 rounded-full bg-[var(--indigo-void)] flex-shrink-0 shadow-lg"></div>
+                        <div>
+                            <h3 class="font-black uppercase tracking-widest text-sm mb-2 text-gray-900">1. The Indigo Void</h3>
+                            <p class="text-gray-600 leading-relaxed font-light">The massive deep indigo semi-circles descending from above and rising from below represent the cosmic or physical pressures we endure. They heavily compress the reality between them.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row gap-6 items-start">
+                        <div class="w-12 h-12 rounded-full bg-[var(--glowing-pink)] flex-shrink-0 shadow-[0_0_20px_rgba(232,116,181,0.5)]"></div>
+                        <div>
+                            <h3 class="font-black uppercase tracking-widest text-sm mb-2 text-gray-900">2. The Glowing Core</h3>
+                            <p class="text-gray-600 leading-relaxed font-light">The glowing pink sphere at the center is the energy that prevents these two massive voids from collapsing into each other. It is the heart of the design, symbolizing fierce resistance and vitality.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row gap-6 items-start">
+                        <div class="w-12 h-12 rounded-full bg-white flex-shrink-0 border-2 border-[var(--ink)] flex items-center justify-center relative overflow-hidden">
+                            <span class="font-black text-lg" style="text-shadow: 1px 1px 0 cyan, -1px -1px 0 magenta;">B</span>
+                        </div>
+                        <div>
+                            <h3 class="font-black uppercase tracking-widest text-sm mb-2 text-gray-900">3. Kinetic Typography (The Glitch)</h3>
+                            <p class="text-gray-600 leading-relaxed font-light">The Cyan and Magenta color shifts on the typography are not printing errors. That chromatic aberration is the very kinetic effort expended to maintain perfect balance.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PART 3: Inspiration -->
+            <section class="mb-12 text-center px-4 bg-[var(--indigo-void)] text-white p-10 rounded-3xl">
+                <h2 class="text-[10px] font-black tracking-[0.3em] uppercase mb-6 text-[var(--glowing-pink)]">Our Inspirations</h2>
+                <p class="text-lg leading-relaxed font-light mb-6">
+                    At our core lies the philosophy of the legendary designer <strong>Massimo Vignelli</strong>: <span class="italic">"Design is One."</span> We believe that everything must exist in mathematical harmony.
+                </p>
+                <p class="text-lg leading-relaxed font-light">
+                    However, as GEOMERA, we are adapting the classical, static rules of Bauhaus for today's world. We integrated Retro-Futuristic aesthetics and the fearless color vision of modern digital artists into this final masterpiece.
+                </p>
+            </section>
+
+        </main>
+
+        <footer class="p-8 text-center text-[8px] tracking-[0.6em] font-black text-gray-400 uppercase border-t border-gray-200">
+            GEOMERA STUDIO © 2026 | THE FINAL ARCHIVE
+        </footer>
+    </div>
+    <!-- İndirilecek Ana Alan Bitişi -->
+
+    <!-- INDIRME BUTONU (Resimde Çıkmaz) -->
+    <div class="text-center py-10 bg-gray-900 sticky bottom-0 z-50 border-t-4 border-[var(--glowing-pink)]">
+        <p class="text-gray-400 text-xs mb-4">Bu web sayfasını Etsy veya Pinterest için yüksek çözünürlüklü bir görsele çevir:</p>
+        <button id="download-btn" onclick="downloadManifesto()" class="bg-[var(--glowing-pink)] text-white px-10 py-4 rounded-full font-bold text-sm tracking-widest hover:bg-white hover:text-[var(--indigo-void)] transition-all shadow-lg">
+            SAYFAYI GÖRSEL OLARAK İNDİR
+        </button>
+    </div>
+
+    <script>
+        function downloadManifesto() {
+            const captureArea = document.getElementById('capture-area');
+            const btn = document.getElementById('download-btn');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = `Görsel İşleniyor... Lütfen Bekleyin...`;
+            btn.disabled = true;
+
+            // HTML'i görsele çeviren motor
+            html2canvas(captureArea, {
+                scale: 2, // 2 kat kalite
+                useCORS: true,
+                backgroundColor: "#FAFAFA",
+                windowWidth: captureArea.scrollWidth,
+                windowHeight: captureArea.scrollHeight
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'GEOMERA_NO006_Kinetic_Manifesto.jpg';
+                link.href = canvas.toDataURL('image/jpeg', 0.95);
+                link.click();
+                
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }).catch(err => {
+                console.error("Hata:", err);
+                alert("Görsel oluşturulurken bir hata oluştu.");
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>
